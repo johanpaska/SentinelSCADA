@@ -1,0 +1,226 @@
+{
+  "evaluated_at": 1797148769.8669527,
+  "schema_version": "2.0",
+  "feature_count": 30,
+  "train_duration_sec": 0.93,
+  "train_samples": {
+    "normal_iso_forest": 4578,
+    "labeled_rf_classifier": 6320
+  },
+  "classification": {
+    "macro_f1_pct": 99.93,
+    "classes": [
+      "NORMAL",
+      "BEARING_WEAR",
+      "CAVITATION",
+      "COOLING_FOULING",
+      "SHAFT_OVERLOAD",
+      "VALVE_BLOCKAGE",
+      "SENSOR_FAULT"
+    ],
+    "per_class": [
+      {
+        "code": 0,
+        "key": "NORMAL",
+        "label": "Normal Operation",
+        "precision_pct": 100.0,
+        "recall_pct": 99.7,
+        "f1_pct": 99.8,
+        "support": 308
+      },
+      {
+        "code": 1,
+        "key": "BEARING_WEAR",
+        "label": "Bearing Wear (Gradual Drift)",
+        "precision_pct": 99.4,
+        "recall_pct": 100.0,
+        "f1_pct": 99.7,
+        "support": 153
+      },
+      {
+        "code": 2,
+        "key": "CAVITATION",
+        "label": "Pump Cavitation (Hydraulic Instability)",
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 153
+      },
+      {
+        "code": 3,
+        "key": "COOLING_FOULING",
+        "label": "Heat-Exchanger Fouling (Thermal Overheat)",
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 153
+      },
+      {
+        "code": 4,
+        "key": "SHAFT_OVERLOAD",
+        "label": "Shaft Overload (Mechanical Jam)",
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 153
+      },
+      {
+        "code": 5,
+        "key": "VALVE_BLOCKAGE",
+        "label": "Discharge Valve Blockage (Dead-Heading)",
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 153
+      },
+      {
+        "code": 6,
+        "key": "SENSOR_FAULT",
+        "label": "RTD Sensor Fault (Frozen / Drift)",
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "f1_pct": 100.0,
+        "support": 153
+      }
+    ],
+    "confusion_matrix": [
+      [
+        307,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        153,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        153,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        153,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        153,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        153,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        153
+      ]
+    ]
+  },
+  "anomaly_detection": {
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "false_alarm_rate_pct": 0.65,
+    "normal_eval_steps": 308
+  },
+  "latency_ms": {
+    "avg": 10.12,
+    "p50": 9.82,
+    "p95": 12.2,
+    "p99": 14.74
+  },
+  "lead_time_comparison": [
+    {
+      "fault_code": 1,
+      "fault_key": "BEARING_WEAR",
+      "fault_label": "Bearing Wear (Gradual Drift)",
+      "t_ai_warning_sec": 2.3,
+      "t_static_warning_sec": 15.7,
+      "t_static_critical_sec": 31.0,
+      "lead_time_vs_static_warning_sec": 13.3,
+      "lead_time_vs_static_critical_sec": 28.7
+    },
+    {
+      "fault_code": 2,
+      "fault_key": "CAVITATION",
+      "fault_label": "Pump Cavitation (Hydraulic Instability)",
+      "t_ai_warning_sec": 1.7,
+      "t_static_warning_sec": 4.3,
+      "t_static_critical_sec": 8.3,
+      "lead_time_vs_static_warning_sec": 2.7,
+      "lead_time_vs_static_critical_sec": 6.7
+    },
+    {
+      "fault_code": 3,
+      "fault_key": "COOLING_FOULING",
+      "fault_label": "Heat-Exchanger Fouling (Thermal Overheat)",
+      "t_ai_warning_sec": 3.0,
+      "t_static_warning_sec": 17.0,
+      "t_static_critical_sec": 26.0,
+      "lead_time_vs_static_warning_sec": 14.0,
+      "lead_time_vs_static_critical_sec": 23.0
+    },
+    {
+      "fault_code": 4,
+      "fault_key": "SHAFT_OVERLOAD",
+      "fault_label": "Shaft Overload (Mechanical Jam)",
+      "t_ai_warning_sec": 2.0,
+      "t_static_warning_sec": 2.0,
+      "t_static_critical_sec": 4.0,
+      "lead_time_vs_static_warning_sec": 0.0,
+      "lead_time_vs_static_critical_sec": 2.0
+    },
+    {
+      "fault_code": 5,
+      "fault_key": "VALVE_BLOCKAGE",
+      "fault_label": "Discharge Valve Blockage (Dead-Heading)",
+      "t_ai_warning_sec": 2.7,
+      "t_static_warning_sec": 10.7,
+      "t_static_critical_sec": 17.0,
+      "lead_time_vs_static_warning_sec": 8.0,
+      "lead_time_vs_static_critical_sec": 14.3
+    },
+    {
+      "fault_code": 6,
+      "fault_key": "SENSOR_FAULT",
+      "fault_label": "RTD Sensor Fault (Frozen / Drift)",
+      "t_ai_warning_sec": 1.0,
+      "t_static_warning_sec": 1.0,
+      "t_static_critical_sec": null,
+      "lead_time_vs_static_warning_sec": 0.0,
+      "lead_time_vs_static_critical_sec": null
+    }
+  ]
+}

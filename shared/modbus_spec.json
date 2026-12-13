@@ -1,0 +1,193 @@
+{
+  "schema_version": "2.0",
+  "unit_id": 1,
+  "default_port": 5020,
+  "polling_hz": 1.0,
+  "plc_states": {
+    "0": "STOPPED",
+    "1": "STARTING",
+    "2": "RUNNING",
+    "3": "SAFE_IDLE",
+    "4": "TRIPPED"
+  },
+  "fault_modes": {
+    "0": {
+      "code": 0,
+      "key": "NORMAL",
+      "label": "Normal Operation",
+      "category": "Healthy",
+      "description": "Balanced sinusoidal load cycle following pump affinity laws."
+    },
+    "1": {
+      "code": 1,
+      "key": "BEARING_WEAR",
+      "label": "Bearing Wear (Gradual Drift)",
+      "category": "Mechanical",
+      "description": "Progressive vibration & bearing temperature drift with slight motor current increase."
+    },
+    "2": {
+      "code": 2,
+      "key": "CAVITATION",
+      "label": "Pump Cavitation (Hydraulic Instability)",
+      "category": "Hydraulic",
+      "description": "Suction starvation causing erratic discharge pressure drops, low flow, and high-frequency vibration."
+    },
+    "3": {
+      "code": 3,
+      "key": "COOLING_FOULING",
+      "label": "Heat-Exchanger Fouling (Thermal Overheat)",
+      "category": "Thermal",
+      "description": "Steady bearing & loop thermal rise without abnormal vibration or hydraulic drop."
+    },
+    "4": {
+      "code": 4,
+      "key": "SHAFT_OVERLOAD",
+      "label": "Shaft Overload (Mechanical Jam)",
+      "category": "Mechanical",
+      "description": "Sudden torque jam causing sharp current spike, RPM sag, proportional flow drop, and rapid heating."
+    },
+    "5": {
+      "code": 5,
+      "key": "VALVE_BLOCKAGE",
+      "label": "Discharge Valve Blockage (Dead-Heading)",
+      "category": "Hydraulic",
+      "description": "Discharge restriction causing abnormally high pressure paired with sharp flow reduction."
+    },
+    "6": {
+      "code": 6,
+      "key": "SENSOR_FAULT",
+      "label": "RTD Sensor Fault (Frozen / Drift)",
+      "category": "Instrumentation",
+      "description": "Bearing temperature RTD freezes or jumps discontinuously while mechanical & hydraulic sensors stay healthy."
+    },
+    "99": {
+      "code": 99,
+      "key": "UNKNOWN_ANOMALY",
+      "label": "Unknown / Novel Anomaly",
+      "category": "Unclassified",
+      "description": "Out-of-distribution multivariate anomaly detected below classifier confidence threshold."
+    }
+  },
+  "sensors": {
+    "rpm": {
+      "id": 1,
+      "tag": "PUMP_RPM",
+      "label": "Motor Speed",
+      "unit": "RPM",
+      "scale": 1,
+      "normal_min": 1465.0,
+      "normal_max": 1500.0,
+      "warn_low": 1410.0,
+      "warn_high": null,
+      "crit_low": 1300.0,
+      "crit_high": null,
+      "display_min": 0.0,
+      "display_max": 1700.0
+    },
+    "temp": {
+      "id": 2,
+      "tag": "BEARING_TEMP",
+      "label": "Bearing Temp",
+      "unit": "°C",
+      "scale": 10,
+      "normal_min": 56.0,
+      "normal_max": 66.0,
+      "warn_low": null,
+      "warn_high": 76.0,
+      "crit_low": null,
+      "crit_high": 88.0,
+      "display_min": 20.0,
+      "display_max": 120.0
+    },
+    "vib": {
+      "id": 3,
+      "tag": "VIBRATION_RMS",
+      "label": "Vibration RMS",
+      "unit": "mm/s",
+      "scale": 100,
+      "normal_min": 1.1,
+      "normal_max": 2.3,
+      "warn_low": null,
+      "warn_high": 4.5,
+      "crit_low": null,
+      "crit_high": 7.1,
+      "display_min": 0.0,
+      "display_max": 12.0
+    },
+    "press": {
+      "id": 4,
+      "tag": "DISCHARGE_PRESS",
+      "label": "Discharge Press",
+      "unit": "Bar",
+      "scale": 100,
+      "normal_min": 4.2,
+      "normal_max": 4.8,
+      "warn_low": 3.4,
+      "warn_high": 5.5,
+      "crit_low": 2.5,
+      "crit_high": 6.2,
+      "display_min": 0.0,
+      "display_max": 8.0
+    },
+    "flow": {
+      "id": 5,
+      "tag": "FLOW_RATE",
+      "label": "Flow Rate",
+      "unit": "L/min",
+      "scale": 10,
+      "normal_min": 124.0,
+      "normal_max": 138.0,
+      "warn_low": 104.0,
+      "warn_high": null,
+      "crit_low": 80.0,
+      "crit_high": null,
+      "display_min": 0.0,
+      "display_max": 180.0
+    },
+    "curr": {
+      "id": 6,
+      "tag": "MOTOR_CURRENT",
+      "label": "Motor Current",
+      "unit": "A",
+      "scale": 10,
+      "normal_min": 12.5,
+      "normal_max": 15.0,
+      "warn_low": null,
+      "warn_high": 17.5,
+      "crit_low": null,
+      "crit_high": 21.0,
+      "display_min": 0.0,
+      "display_max": 30.0
+    }
+  },
+  "holding_registers": [
+    { "address": 0,  "modbus_addr": 40001, "name": "PUMP_RPM",          "scale": 1,   "unit": "RPM",   "direction": "PLC -> All",      "description": "Actual motor speed (RPM)" },
+    { "address": 1,  "modbus_addr": 40002, "name": "BEARING_TEMP",      "scale": 10,  "unit": "°C",    "direction": "PLC -> All",      "description": "Bearing temperature (625 = 62.5 °C)" },
+    { "address": 2,  "modbus_addr": 40003, "name": "VIBRATION_RMS",     "scale": 100, "unit": "mm/s",  "direction": "PLC -> All",      "description": "ISO 10816-3 RMS vibration (185 = 1.85 mm/s)" },
+    { "address": 3,  "modbus_addr": 40004, "name": "DISCHARGE_PRESS",   "scale": 100, "unit": "Bar",   "direction": "PLC -> All",      "description": "Discharge pressure (450 = 4.50 Bar)" },
+    { "address": 4,  "modbus_addr": 40005, "name": "FLOW_RATE",         "scale": 10,  "unit": "L/min", "direction": "PLC -> All",      "description": "Cooling loop flow rate (1320 = 132.0 L/min)" },
+    { "address": 5,  "modbus_addr": 40006, "name": "MOTOR_CURRENT",     "scale": 10,  "unit": "A",     "direction": "PLC -> All",      "description": "3-phase motor current (138 = 13.8 A)" },
+    { "address": 6,  "modbus_addr": 40007, "name": "PLC_FAULT_MODE",    "scale": 1,   "unit": "code",  "direction": "PLC -> All",      "description": "Active fault mode (0=Normal, 1..6=Faults)" },
+    { "address": 7,  "modbus_addr": 40008, "name": "PLC_HEARTBEAT",     "scale": 1,   "unit": "cnt",   "direction": "PLC -> All",      "description": "PLC watchdog counter (0..65535)" },
+    { "address": 8,  "modbus_addr": 40009, "name": "PLC_STATE",         "scale": 1,   "unit": "code",  "direction": "PLC -> All",      "description": "0=STOP, 1=START, 2=RUN, 3=SAFE_IDLE, 4=TRIP" },
+    { "address": 9,  "modbus_addr": 40010, "name": "AI_HEALTH_SCORE",   "scale": 1,   "unit": "%",     "direction": "ML -> PLC",       "description": "Calibrated machine health score (0-100%)" },
+    { "address": 10, "modbus_addr": 40011, "name": "AI_ANOMALY_SCORE",  "scale": 1,   "unit": "pts",   "direction": "ML -> PLC",       "description": "Normalized anomaly score (0-100)" },
+    { "address": 11, "modbus_addr": 40012, "name": "AI_FAULT_PRED",     "scale": 1,   "unit": "code",  "direction": "ML -> PLC",       "description": "ML predicted fault class (0-6, 99=Unknown)" },
+    { "address": 12, "modbus_addr": 40013, "name": "AI_CONFIDENCE",     "scale": 1,   "unit": "%",     "direction": "ML -> PLC",       "description": "Classifier confidence (0-100%)" },
+    { "address": 13, "modbus_addr": 40014, "name": "AI_TOP_SENSOR",     "scale": 1,   "unit": "id",    "direction": "ML -> PLC",       "description": "Primary contributing sensor (1=RPM..6=CURR)" },
+    { "address": 14, "modbus_addr": 40015, "name": "AI_RUL_SECONDS",    "scale": 1,   "unit": "s",     "direction": "ML -> PLC",       "description": "Estimated Remaining Useful Life to Critical (65535=N/A)" },
+    { "address": 15, "modbus_addr": 40016, "name": "ML_HEARTBEAT",      "scale": 1,   "unit": "cnt",   "direction": "ML -> PLC",       "description": "ML engine watchdog counter (0..65535)" },
+    { "address": 16, "modbus_addr": 40017, "name": "RPM_SETPOINT",      "scale": 1,   "unit": "RPM",   "direction": "SCADA/UI -> PLC", "description": "Target pump RPM setpoint (1200-1550)" },
+    { "address": 17, "modbus_addr": 40018, "name": "VALVE_OPENING_PCT", "scale": 1,   "unit": "%",     "direction": "SCADA/UI -> PLC", "description": "Discharge valve VLV-101 opening (20-100%)" }
+  ],
+  "coils": [
+    { "address": 0, "modbus_addr": "00001", "name": "PUMP_RUN_CMD",      "direction": "SCADA/UI -> PLC", "description": "1 = Pump Run Command, 0 = Normal Stop" },
+    { "address": 1, "modbus_addr": "00002", "name": "AI_WARNING_ALARM",  "direction": "ML -> PLC",       "description": "1 when AI_HEALTH_SCORE < 70 (deadband clear > 75)" },
+    { "address": 2, "modbus_addr": "00003", "name": "AI_CRITICAL_ALARM", "direction": "ML -> PLC",       "description": "1 when AI_HEALTH_SCORE < 40 (deadband clear > 48)" },
+    { "address": 3, "modbus_addr": "00004", "name": "AI_AUTO_TRIP",      "direction": "ML -> PLC",       "description": "1 when AUTO_PROTECT_EN=1 & Health < 35 for >= 5s" },
+    { "address": 4, "modbus_addr": "00005", "name": "AUTO_PROTECT_EN",   "direction": "SCADA/UI -> ML",  "description": "1 = Allow ML Auto-Trip, 0 = Advisory only" },
+    { "address": 5, "modbus_addr": "00006", "name": "STATIC_ALARM_ANY",  "direction": "PLC -> All",      "description": "1 when any sensor violates static ISO/OEM thresholds" },
+    { "address": 6, "modbus_addr": "00007", "name": "TRIP_RESET_CMD",    "direction": "SCADA/UI -> PLC", "description": "Pulse 1 to reset SAFE_IDLE/TRIPPED state" },
+    { "address": 7, "modbus_addr": "00008", "name": "EMERGENCY_STOP",    "direction": "SCADA/UI -> PLC", "description": "1 = Immediate E-Stop to TRIPPED (RPM -> 0)" }
+  ]
+}

@@ -1,0 +1,85 @@
+services:
+  virtual-plc:
+    build:
+      context: .
+      dockerfile: services/virtual-plc/Dockerfile
+    container_name: sentinel-virtual-plc
+    restart: unless-stopped
+    environment:
+      MODBUS_HOST: "0.0.0.0"
+      MODBUS_PORT: "5020"
+      MODBUS_SPEC_PATH: "/app/shared/modbus_spec.json"
+    ports:
+      - "127.0.0.1:${PLC_MODBUS_PORT:-5020}:5020"
+      - "127.0.0.1:${PLC_API_PORT:-8001}:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  ml-engine:
+    build:
+      context: .
+      dockerfile: services/ml-engine/Dockerfile
+    container_name: sentinel-ml-engine
+    restart: unless-stopped
+    depends_on:
+      virtual-plc:
+        condition: service_healthy
+    environment:
+      PLC_MODBUS_HOST: "virtual-plc"
+      PLC_MODBUS_PORT: "5020"
+      PLC_API_URL: "http://virtual-plc:8001"
+      MODBUS_SPEC_PATH: "/app/shared/modbus_spec.json"
+      MODEL_DIR: "/app/models"
+      DATA_DIR: "/app/data"
+    ports:
+      - "127.0.0.1:${ML_API_PORT:-8002}:8002"
+    volumes:
+      - ml_models:/app/models
+      - ml_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 15s
+
+  fuxa:
+    image: docker.io/frangoteam/fuxa:latest
+    container_name: sentinel-fuxa-scada
+    restart: unless-stopped
+    depends_on:
+      virtual-plc:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FUXA_PORT:-1881}:1881"
+    volumes:
+      - fuxa_appdata:/usr/src/app/FUXA/server/_appdata
+      - fuxa_db:/usr/src/app/FUXA/server/_db
+      - ./scada/fuxa/fuxa-project.json:/usr/src/app/FUXA/server/_appdata/sentinel-template.json:ro
+
+  web-console:
+    build:
+      context: .
+      dockerfile: apps/web-console/Dockerfile
+    container_name: sentinel-web-console
+    restart: unless-stopped
+    depends_on:
+      ml-engine:
+        condition: service_healthy
+    environment:
+      PLC_API_URL: "http://virtual-plc:8001"
+      ML_API_URL: "http://ml-engine:8002"
+      NEXT_PUBLIC_DEMO_MODE: "${NEXT_PUBLIC_DEMO_MODE:-live}"
+      NEXT_PUBLIC_FUXA_URL: "${NEXT_PUBLIC_FUXA_URL:-http://localhost:1881}"
+    ports:
+      - "127.0.0.1:${WEB_CONSOLE_PORT:-3000}:3000"
+
+volumes:
+  ml_models:
+  ml_data:
+  fuxa_appdata:
+  fuxa_db:

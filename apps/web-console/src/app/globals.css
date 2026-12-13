@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #141618;
+  color: #e6e7e8;
+  font-feature-settings: "tnum" on, "cv11" on;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141618;
+}
+::-webkit-scrollbar-thumb {
+  background: #30343a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4248;
+}
+
+input[type="range"] {
+  accent-color: #5a9bd4;
+}
+
+select {
+  background-color: #24282c;
+}
